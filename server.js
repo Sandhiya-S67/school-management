@@ -77,7 +77,6 @@ app.get('/listSchools', async (req, res) => {
     const result = await pool.query('SELECT id, name, address, latitude, longitude, created_at FROM schools');
     let schools = result.rows;
 
-    // Calculate distance and sort
     schools = schools.map(school => ({
       ...school,
       distance: calculateDistance(userLat, userLon, school.latitude, school.longitude)
